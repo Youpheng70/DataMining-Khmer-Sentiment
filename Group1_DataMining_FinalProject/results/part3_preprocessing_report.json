@@ -13,7 +13,8 @@
     "neutral": 3108,
     "positive": 8438
   },
-  "duplicates_removed": 6897,
+  "duplicates_removed": 6830,
+  "raw_duplicate_texts": 6897,
   "conflicting_texts_removed": 46,
   "length_outlier_bounds": {
     "lower": 5,

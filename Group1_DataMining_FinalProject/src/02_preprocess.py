@@ -107,6 +107,7 @@ def main() -> None:
     # 5. duplicate comments ------------------------------------------------
     before = len(df)
     df = df.drop_duplicates(subset=["text"], keep="first")
+    duplicates_removed = before - len(df)
     record(5, "Removed duplicate comment texts (kept first occurrence)", before)
 
     # 6. length outliers ---------------------------------------------------
@@ -157,7 +158,8 @@ def main() -> None:
         "pct_retained": round(100 * len(df) / len(raw), 2),
         "class_counts_before": raw_counts.to_dict(),
         "class_counts_after": clean_counts.to_dict(),
-        "duplicates_removed": int(raw.duplicated(subset=["text"]).sum()),
+        "duplicates_removed": int(duplicates_removed),
+        "raw_duplicate_texts": int(raw.duplicated(subset=["text"]).sum()),
         "conflicting_texts_removed": n_conflict_texts,
         "length_outlier_bounds": {"lower": lower, "upper": round(float(upper), 1)},
         "length_outliers_removed": {"too_long": n_upper, "too_short": n_lower},

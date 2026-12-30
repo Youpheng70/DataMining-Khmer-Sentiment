@@ -183,7 +183,13 @@ def main() -> None:
         **{f"score_{k}": v for k, v in scores.items()},
     )
 
-    best_key = max(meta, key=lambda k: meta[k]["test_f1_macro"])
+    # Choose the production model by cross-validated macro-F1 on the training
+    # split only. The held-out test set is reserved for final reporting and must
+    # not influence which model gets saved.
+    cv_best = max(cv_rows, key=lambda r: r["cv_f1_macro"])
+    best_key = next(
+        k for k, spec in TUNING_GRIDS.items() if spec["name"] == cv_best["model"]
+    )
     best_name, best_pipe, _ = fitted[best_key]
     joblib.dump(best_pipe, MODELS / "best_sentiment_model.joblib")
 
@@ -205,7 +211,10 @@ def main() -> None:
         },
         "part5_model_report.json",
     )
-    print(f"\nBest model on the hold-out set: {best_name}")
+    print(
+        f"\nSelected model (highest 5-fold CV macro-F1): {best_name} "
+        f"(hold-out macro-F1 {meta[best_key]['test_f1_macro']:.4f})"
+    )
     print(f"Saved models -> {MODELS.relative_to(MODELS.parent)}/")
 
 

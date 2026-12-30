@@ -163,7 +163,7 @@ def main() -> None:
     axes[1].set_ylabel("Accuracy")
     axes[1].set_title("Accuracy by comment length")
 
-    fig.suptitle("Part 7 - Where the sentiment model succeeds and fails", fontweight="bold")
+    fig.suptitle("Where the sentiment model succeeds and fails", fontweight="bold")
     fig.tight_layout()
     fig.savefig(FIGURES / "part7_accuracy_slices.png")
     plt.close(fig)
@@ -186,7 +186,7 @@ def main() -> None:
     axes[1].set_xlabel("Margin between the top two class scores")
     axes[1].set_ylabel("Comments")
     axes[1].legend(frameon=False)
-    fig.suptitle("Part 7 - What the model over-predicts and how confident it is", fontweight="bold")
+    fig.suptitle("What the model over-predicts and how confident it is", fontweight="bold")
     fig.tight_layout()
     fig.savefig(FIGURES / "part7_distribution_and_margin.png")
     plt.close(fig)
@@ -200,7 +200,7 @@ def main() -> None:
         ax.set_title(f"Strongest patterns - {lab}")
         ax.set_xlabel("SVM weight")
         ax.tick_params(axis="y", labelsize=9)
-    fig.suptitle("Character n-grams that push the classifier towards each sentiment",
+    fig.suptitle("Strongest word and character patterns per sentiment",
                  fontweight="bold")
     fig.tight_layout()
     fig.savefig(FIGURES / "part7_top_features.png")

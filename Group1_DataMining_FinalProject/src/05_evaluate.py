@@ -56,7 +56,6 @@ def main() -> None:
     for key in MODEL_KEYS:
         pred = data[f"pred_{key}"]
         score = data[f"score_{key}"]
-        labels_idx = [classes.index(lab) for lab in LABELS]
         cm = confusion_matrix(y_test, pred, labels=LABELS)
         matrices[key] = cm
         p, r, f1, support = precision_recall_fscore_support(
@@ -178,7 +177,6 @@ def main() -> None:
             "statistical_ties_with_best": ties,
             "verdict": verdict,
             "cross_validation": cv.to_dict(orient="records"),
-            "best_model": comp.iloc[0]["model"],
             "confusion_matrices": {
                 PRETTY[k]: {"labels": LABELS, "matrix": matrices[k].tolist()} for k in MODEL_KEYS
             },

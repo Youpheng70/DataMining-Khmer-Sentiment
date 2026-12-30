@@ -223,7 +223,7 @@ def main() -> None:
     for i, v in enumerate(lang.values[::-1]):
         axes[2].text(v + 150, i, f"{v:,}", va="center", fontsize=9)
 
-    fig.suptitle("Part 4 - Exploratory data analysis", fontweight="bold")
+    fig.suptitle("Exploratory data analysis", fontweight="bold")
     fig.tight_layout()
     fig.savefig(FIGURES / "part4_class_and_length.png")
     plt.close(fig)

@@ -260,7 +260,7 @@
       </ul>
 
       <h2>3.3 Duplicate records and label conflicts</h2>
-      <p>6,897 duplicate comment texts were removed, keeping the first
+      <p>6,830 duplicate comment texts were removed, keeping the first
       occurrence. Before that, <b>46</b> texts that appeared with
       two different labels were removed entirely: when annotators disagree on the same sentence,
       the label is not ground truth, and keeping either copy would train the model on a
@@ -355,8 +355,8 @@
 <th>Ten most distinctive words (log-odds vs. the other classes)</th>
 </tr></thead><tbody>
 <tr><td>negative</td><td>ងែង · អញ · ង៉ែង · ជេ · ដៀល · ជេរ · ភ្លើ · ចោរ · ក្ដា · ខ្ជះខ្ជាយ</td></tr>
-<tr><td>neutral</td><td>ប្រាំបួន · ប្រាំពីរ · ប្រាំបី · ខណ្ឌ · រថយន្ត · រាជធានី · វិថី · ប្រវត្តិសាស្ត្រ · សាងសង់ · ការប្រើប្រាស់</td></tr>
-<tr><td>positive</td><td>រស់ជាតិ · រើក · រ៉ូមែនទិច · ស្រស់ស្អាត · ចំណាំង · អ៊ែម · ទទួលណ៍ · អាកោ · ប៉ាតា · នៃណ៍</td></tr>
+<tr><td>neutral</td><td>ប្រាំបួន · ប្រាំពីរ · ខណ្ឌ · ប្រាំបី · រថយន្ត · រាជធានី · ប្រវត្តិសាស្ត្រ · វិថី · ការប្រើប្រាស់ · សាងសង់</td></tr>
+<tr><td>positive</td><td>រស់ជាតិ · រើក · រ៉ូមែនទិច · ស្រស់ស្អាត · ចំណាំង · អ៊ែម · ទទួលណ៍ · អាកោ · នៃណ៍ · ប៉ាតា</td></tr>
 </tbody></table>
       <p>The log-odds ratio with an informative Dirichlet prior compares each word against the rest
       of the corpus. The ranking is restricted to Khmer-script tokens, because the corpus also
